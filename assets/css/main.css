@@ -19,6 +19,23 @@
   src: url("/fonts/archivo-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Archivo Italic: fetched for the 400–500 range only (pull quotes). */
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/fonts/archivo-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/fonts/archivo-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
@@ -220,27 +237,39 @@ a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 
 /* ---------- Article prose ---------- */
 .prose-article {
-  font-size: 1.125rem;
+  width: 100%;
+  max-width: 45rem; /* 720px on desktop; full column width on phones */
+  /* 16px on phones rising smoothly to 17px; 1.7 then 1.75 leading. */
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
   line-height: 1.7;
-  max-width: 68ch;
 }
-.prose-article > * + * { margin-top: 1.15em; }
+@media (min-width: 768px) {
+  .prose-article { line-height: 1.75; }
+}
+.prose-article > * + * { margin-top: 1.3em; }
 .prose-article h1 { display: none; }
 .prose-article h2 {
-  margin-top: 2.4em;
-  font-size: 1.875rem;
+  margin-top: 3.25rem;
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.75rem); /* 24px → 28px */
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+@media (min-width: 768px) {
+  .prose-article h2 { margin-top: 4rem; }
 }
 .prose-article h3 {
-  margin-top: 2em;
-  font-size: 1.3125rem;
+  margin-top: 2.25rem;
+  font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem); /* 19px → 22px */
   font-weight: 500;
   letter-spacing: -0.015em;
+  line-height: 1.3;
+  text-wrap: balance;
 }
-.prose-article h2 + *,
-.prose-article h3 + * { margin-top: 0.6em; }
+.prose-article > :first-child { margin-top: 0; }
+.prose-article h2 + * { margin-top: 1.1rem; }
+.prose-article h3 + * { margin-top: 0.5rem; }
 .prose-article a { text-decoration: underline; }
 .prose-article strong { font-weight: 600; }
 .prose-article ul { list-style: square; padding-left: 1.25em; }
@@ -269,7 +298,138 @@ a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
   border: 1px solid var(--line-paper);
   color: var(--on-paper-muted);
 }
-.prose-article img { width: 100%; height: auto; }
+.prose-article img { display: block; width: 100%; height: auto; }
+.prose-article figure { margin-block: 2.25rem; }
+@media (min-width: 768px) {
+  .prose-article figure { margin-block: 3rem; }
+}
+.prose-article figure img {
+  border: 1px solid var(--line-paper);
+  background: var(--paper-sunk);
+}
+.prose-article figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.75rem; /* 12px on phones, 13px from tablet up */
+  line-height: 1.5;
+  color: var(--on-paper-muted);
+}
+@media (min-width: 768px) {
+  .prose-article figcaption { font-size: 0.8125rem; }
+}
+
+/*
+ * Pull quote: one sentence set apart by a large hanging quotation mark and space,
+ * not by a box. Use in posts as:
+ * <figure class="pull-quote"><blockquote><p>…</p></blockquote><figcaption>…</figcaption></figure>
+ */
+.prose-article .pull-quote {
+  margin-block: 3rem;
+}
+@media (min-width: 768px) {
+  .prose-article .pull-quote {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    margin-block: 4rem;
+  }
+  .prose-article .pull-quote > * { grid-column: 2; }
+}
+.prose-article .pull-quote blockquote {
+  position: relative;
+  padding: 0;
+  border: 0;
+  color: var(--on-paper);
+}
+.prose-article .pull-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  height: 2.25rem;
+  font-size: 4.5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--on-paper);
+}
+@media (min-width: 768px) {
+  /* The mark hangs to the left of the sentence, which is inset from the column. */
+  .prose-article .pull-quote blockquote::before {
+    position: absolute;
+    top: -0.35rem;
+    left: -3.25rem;
+    height: auto;
+    font-size: 5.5rem;
+  }
+}
+.prose-article .pull-quote blockquote p {
+  font-size: clamp(1.4375rem, 1.15rem + 1.2vw, 2rem); /* 23px → 32px */
+  font-weight: 450;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+@media (min-width: 768px) {
+  .prose-article .pull-quote blockquote p { line-height: 1.3; }
+}
+.prose-article .pull-quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.prose-article .pull-quote figcaption::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Numbered lessons: number in its own column, bold lead sentence, plain explanation. */
+.prose-article .lessons {
+  list-style: none;
+  padding: 0;
+  counter-reset: lesson;
+  border-bottom: 1px solid var(--line-paper);
+}
+.prose-article .lessons > li {
+  counter-increment: lesson;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  column-gap: 0.75rem;
+  margin: 0;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line-paper);
+}
+@media (min-width: 768px) {
+  .prose-article .lessons > li { grid-template-columns: 3rem 1fr; padding-block: 1.75rem; }
+}
+.prose-article .lessons > li::before {
+  content: counter(lesson);
+  grid-row: span 2;
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-paper);
+}
+.prose-article .lessons p { grid-column: 2; margin: 0; }
+.prose-article .lessons p + p { margin-top: 0.5rem; }
+.prose-article .lessons strong { font-weight: 600; }
+
+/*
+ * Sign-off: a plain goodbye at the end of a post, set apart by space only.
+ * Body type, no quote styling. Use as:
+ * <div class="sign-off"><p>See you…</p><p class="sign-off-author">— Name</p></div>
+ */
+.prose-article .sign-off {
+  margin-top: 2.25rem;
+}
+.prose-article .sign-off p { font-weight: 500; }
+.prose-article .sign-off .sign-off-author {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--on-paper-muted);
+}
 .prose-article table {
   display: block;
   width: 100%;

@@ -7,6 +7,11 @@ type PageSeo = {
   /** Share image path or URL; defaults to the site share image. */
   image?: MaybeRefOrGetter<string | undefined>
   imageAlt?: MaybeRefOrGetter<string | undefined>
+  /** Pixel size of `image`, so share cards can lay it out before fetching it. */
+  imageWidth?: number
+  imageHeight?: number
+  /** Headline for share cards, used as is (no site suffix); defaults to the page title. */
+  shareTitle?: MaybeRefOrGetter<string | undefined>
   type?: 'website' | 'article'
 }
 
@@ -34,6 +39,7 @@ export function usePageSeo(page: PageSeo) {
   const url = computed(() => origin + (route.path === '/' ? '/' : route.path.replace(/\/$/, '')))
   const title = computed(() => toValue(page.title) || '')
   const fullTitle = computed(() => (title.value ? `${title.value} · ${seo.siteName}` : seo.defaultTitle))
+  const shareTitle = computed(() => toValue(page.shareTitle) || fullTitle.value)
   const image = computed(() => {
     const src = toValue(page.image) || seo.shareImage
     return src.startsWith('http') ? src : origin + src
@@ -46,16 +52,19 @@ export function usePageSeo(page: PageSeo) {
 
   useSeoMeta({
     description: () => toValue(page.description),
-    ogTitle: fullTitle,
+    ogTitle: shareTitle,
     ogDescription: () => toValue(page.description),
     ogType: page.type ?? 'website',
     ogUrl: () => (origin ? url.value : undefined),
     ogSiteName: seo.siteName,
     ogImage: () => (origin ? image.value : undefined),
-    ogImageAlt: () => toValue(page.imageAlt) || fullTitle.value,
+    ogImageAlt: () => toValue(page.imageAlt) || shareTitle.value,
+    ogImageWidth: page.imageWidth,
+    ogImageHeight: page.imageHeight,
     twitterCard: 'summary_large_image',
-    twitterTitle: fullTitle,
+    twitterTitle: shareTitle,
     twitterDescription: () => toValue(page.description),
     twitterImage: () => (origin ? image.value : undefined),
+    twitterImageAlt: () => toValue(page.imageAlt) || shareTitle.value,
   })
 }

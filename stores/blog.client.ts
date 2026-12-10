@@ -42,7 +42,7 @@ export const useBlogStore = defineStore('blog', {
             }
             const post = response.data as unknown as IBlog;
             const body = stripTitle(post.content ?? '');
-            this.currentBlog = { ...post, htmlContent: await marked(body), excerpt: toExcerpt(body) };
+            this.currentBlog = { ...post, htmlContent: await marked(body), excerpt: post.description || toExcerpt(body) };
         }
     },
 })

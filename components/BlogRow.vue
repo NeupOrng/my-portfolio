@@ -14,7 +14,7 @@ const props = defineProps<{ blog: IBlog }>()
 const date = computed(() => new Date(props.blog.createdAt))
 const iso = computed(() => date.value.toISOString().slice(0, 10))
 const formatted = computed(() =>
-  date.value.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+  date.value.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }),
 )
 </script>
 

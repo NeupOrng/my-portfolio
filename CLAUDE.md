@@ -59,13 +59,13 @@ Every page calls `usePageSeo({ title, description })` (`composables/usePageSeo.t
 | `data/site.ts` | **All site content:** profile, links, nav, the home-page trace, stack lists, AI-practice notes, experience timeline. Edit facts here, not in pages. |
 | `pages/` | `index` (home), `work` (experience), `about`, `contact`, `blog/index`, `blog/[id]` |
 | `layouts/default.vue` | Shell: skip link, boot loader, header, footer, status bar |
-| `components/` | `SiteHeader`, `SiteFooter`, `StatusBar` (shows `GET /route 200 OK`), `BootLoader`, `BlogRow`, `Wordmark`, `ArrowIcon` |
+| `components/` | `SiteHeader`, `SiteFooter`, `StatusBar` (shows `GET /route 200 OK`), `BootLoader`, `BlogRow`, `RelatedArticles` ("More writing" under a post), `Wordmark`, `ArrowIcon` |
 | `assets/css/main.css` | Fonts, colour tokens, type classes, buttons, `.hud` frame, loader and page-transition motion, article prose |
 | `public/fonts/` | Self-hosted variable fonts: Archivo, JetBrains Mono |
 | `public/brand/` | Logo files from the ORNG brand kit, SVG + PNG. `orng-wordmark-on-dark` / `on-light` (transparent), `-bg` (with background), `on-light-badge`; icons `orng-icon-brackets`, `-minimal`, `-hud`. `components/Wordmark.vue` inlines the on-dark wordmark. |
 | `public/favicon.*`, `apple-touch-icon.png` | Favicons from the brand kit, linked in `nuxt.config.ts` |
 | `server/api/contact.post.ts` | Contact form endpoint; forwards to Telegram (see above) |
-| `server/api/blog/` | Blog API, served from `mock/blog.ts` (posts in `mock/blogs/*.ts` as markdown strings) |
+| `server/api/blog/` | Blog API, served from `mock/blog.ts` (posts in `mock/blogs/*.ts` as markdown strings; optional fields such as `category`, `seoTitle`, `shareTitle`, `shareImage` are documented in `models/blog/IBlog.ts`). Posts can use the `pull-quote`, `lessons` and `sign-off` classes styled in `main.css`. |
 | `models/` | `IBlog` type (and the legacy `Blog` class) |
 | `stores/blog.client.ts` | Blog store. Keep state as **plain objects**: Pinia state is serialized from server to client, and class instances crash SSR with "Cannot stringify arbitrary non-POJOs". |
 | `docs/portfolio-content-plan.md` | Research and content plan, including open questions for Orng |
