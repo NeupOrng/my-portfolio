@@ -21,8 +21,9 @@ type PageSeo = {
  * origin (localhost) must never end up in canonical or share URLs.
  */
 export function useSiteOrigin() {
-  const configured = useRuntimeConfig().public.siteUrl as string
-  if (configured) return configured.replace(/\/$/, '')
+  const configured = (useRuntimeConfig().public.siteUrl as string || '').trim()
+  // A value set without a scheme (e.g. "orngneup.dev") is read as https.
+  if (configured) return (/^https?:\/\//i.test(configured) ? configured : `https://${configured}`).replace(/\/+$/, '')
   if (import.meta.prerender) return ''
   return useRequestURL().origin.replace(/\/$/, '')
 }
