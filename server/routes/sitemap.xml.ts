@@ -1,6 +1,7 @@
 import { blogs } from '~/mock/blog'
+import { projects } from '~/data/site'
 
-// Static pages plus one entry per blog post.
+// Static pages, one entry per project, then one per blog post.
 const pages = ['/', '/work', '/about', '/blog', '/contact']
 
 type Entry = { loc: string; lastmod?: string; images?: string[] }
@@ -22,6 +23,10 @@ export default defineEventHandler((event) => {
     ...pages.map((path) => ({
       loc: origin + path,
       lastmod: (path === '/blog' || path === '/') && hasPosts ? day(latest) : undefined,
+    })),
+    ...projects.map((p) => ({
+      loc: `${origin}/projects/${p.slug}`,
+      images: p.shots.map((s) => origin + s.src),
     })),
     ...posts.map((b) => ({
       loc: `${origin}/blog/${b.id}`,

@@ -24,7 +24,7 @@ Full-stack across the whole path, from a Vue/Nuxt or React front end down to pay
 ## Capabilities and Constraints
 
 - Pages in scope now: **Work, About, Blog, Contact.**
-- **Work** shows an experience timeline. Project case studies are deliberately deferred; the projects section stays out until Orng supplies content.
+- **Work** lists projects first (each links to a case study at `/projects/<slug>`, data in `projects` in `data/site.ts`), then the experience timeline. Add a project only from content Orng supplies; the first is Gatherly (Dec 2026, from its handover notes).
 - Blog already exists (Nuxt server API + markdown rendering) and must keep working.
 - Stack: Nuxt 3, Vue 3, Tailwind CSS 3, Pinia, @nuxt/icon. Deployed with Docker Compose via a self-hosted GitHub Actions runner.
 - Motion: small only, a short loading screen and page transitions. No scroll-jacking or long scroll-driven sequences.

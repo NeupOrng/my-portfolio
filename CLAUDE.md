@@ -57,7 +57,7 @@ Every page calls `usePageSeo({ title, description })` (`composables/usePageSeo.t
 | Path | What it holds |
 |---|---|
 | `data/site.ts` | **All site content:** profile, links, nav, the home-page trace, stack lists, AI-practice notes, experience timeline. Edit facts here, not in pages. |
-| `pages/` | `index` (home), `work` (experience), `about`, `contact`, `blog/index`, `blog/[id]` |
+| `pages/` | `index` (home), `work` (projects + experience), `projects/[slug]` (case study), `about`, `contact`, `blog/index`, `blog/[id]` |
 | `layouts/default.vue` | Shell: skip link, boot loader, header, footer, status bar |
 | `components/` | `SiteHeader`, `SiteFooter`, `StatusBar` (shows `GET /route 200 OK`), `BootLoader`, `BlogRow`, `RelatedArticles` ("More writing" under a post), `Wordmark`, `ArrowIcon` |
 | `assets/css/main.css` | Fonts, colour tokens, type classes, buttons, `.hud` frame, loader and page-transition motion, article prose |
@@ -83,7 +83,7 @@ Every page calls `usePageSeo({ title, description })` (`composables/usePageSeo.t
 
 - **Never invent facts:** employers, titles, dates, years of experience, testimonials, ratings, client names, availability or email. If something is unknown, leave a clearly marked placeholder (`pending: true` in `experience`).
 - Don't name work done for employers (e.g. Atlas, mobile banking) unless Orng approves.
-- Projects or case studies are deferred on purpose. Don't add a projects section until Orng provides the content.
+- Projects come only from content Orng supplies (`projects` in `data/site.ts`, rendered by `pages/projects/[slug].vue`). Gatherly's private repo URL, server details and real users' names must never appear; its screens are design mockups with sample names.
 - Refer to Orng by name or as "they"; pronouns haven't been stated.
 
 ## Conventions

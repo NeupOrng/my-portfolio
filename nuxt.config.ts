@@ -91,6 +91,7 @@ export default defineNuxtConfig({
     '/contact': { prerender: true },
     '/blog': { prerender: true },
     '/blog/**': { prerender: true },
+    '/projects/**': { prerender: true },
   },
   nitro: {
     prerender: { crawlLinks: true },

@@ -66,6 +66,26 @@
       </div>
     </section>
 
+    <!-- Latest build -->
+    <section v-if="featured" class="on-paper border-t hairline">
+      <div class="mx-auto grid max-w-site gap-12 px-5 py-24 md:px-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+          <h2 class="heading text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)]">Latest build: {{ featured.name }}.</h2>
+          <p class="lede mt-6">{{ featured.pitch }}</p>
+          <p class="mt-4 max-w-[46ch] text-muted">{{ featured.summary }}</p>
+          <ul class="mono mt-6 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+            <li v-for="tech in featured.tags" :key="tech">{{ tech }}</li>
+          </ul>
+          <NuxtLink :to="`/projects/${featured.slug}`" class="caps mt-8 inline-flex items-center gap-2 no-underline hover:underline">Read the case study <ArrowIcon /></NuxtLink>
+        </div>
+        <ul class="featured-shots lg:col-span-5 lg:col-start-8">
+          <li v-for="shot in featured.shots.slice(0, 2)" :key="shot.src">
+            <img :src="shot.src" :alt="shot.alt" :width="shot.width" :height="shot.height" loading="lazy" decoding="async">
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Working with AI -->
     <section class="on-paper border-t hairline">
       <div class="mx-auto grid max-w-site gap-8 px-5 py-24 md:px-10 lg:grid-cols-12">
@@ -106,7 +126,9 @@
 </template>
 
 <script lang="ts" setup>
-import { links, profile, seo, stack, trace } from '~/data/site'
+import { links, profile, projects, seo, stack, trace } from '~/data/site'
+
+const featured = projects[0]
 
 usePageSeo({ description: seo.pages.home })
 
@@ -155,6 +177,19 @@ const latest = computed(() => blogs.value.slice(0, 3))
   color: var(--ink);
   font-size: 0.8125rem;
   font-weight: 500;
+}
+.featured-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+.featured-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-paper);
+  background: var(--paper-sunk);
 }
 .stack-item {
   font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);

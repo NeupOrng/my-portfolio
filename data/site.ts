@@ -26,7 +26,7 @@ export const seo = {
   shareImage: '/brand/orng-wordmark-on-dark-bg.png',
   pages: {
     home: 'Orng Neup is a full-stack engineer leading back-end work in Cambodian fintech: Vue and React front ends, payment services, and building with AI.',
-    work: 'Experience of Orng Neup: Lead Software Developer at TrueMoney Cambodia, back-end and front-end roles at Techbodia, and community work with Khmer Coders.',
+    work: 'Work by Orng Neup: Gatherly, a Telegram Mini App for events, plus roles at TrueMoney Cambodia and Techbodia and community work with Khmer Coders.',
     about: 'How Orng Neup works: engineering principles, the stack at work and in personal projects, and building with AI coding agents without giving up judgement.',
     contact: 'Send Orng Neup a request for a full-stack role or a product build. It goes straight to Telegram; WhatsApp, LinkedIn and GitHub work too.',
     blog: 'Writing by Orng Neup on front-end patterns, back-end decisions, payments and working with AI as an engineering lead.',
@@ -213,5 +213,143 @@ export const community: Role[] = [
       'Help run the community’s events in Phnom Penh, after starting as guest support at Khmer Coders Party V4.',
     ],
     stack: [],
+  },
+]
+
+// Projects Orng has built on their own. Facts come from each project's
+// handover notes and repository history; nothing here is estimated.
+export type Project = {
+  slug: string
+  name: string
+  pitch: string
+  summary: string
+  period: string
+  kind: string
+  /** Search and share description, about 150 characters. */
+  description: string
+  facts: { label: string; value: string }[]
+  links: { label: string; href: string }[]
+  problem: string[]
+  features: { group: string; items: string[] }[]
+  highlights: { title: string; body: string }[]
+  stack: { layer: string; choice: string }[]
+  shots: { src: string; alt: string; width: number; height: number }[]
+  shotsCaption: string
+  tags: string[]
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'gatherly',
+    name: 'Gatherly',
+    pitch: 'Create events, invite people and check guests in, all inside Telegram.',
+    summary:
+      'A Telegram Mini App for community events. Organizers publish an event and share one link. Guests get a QR ticket tied to their Telegram account, with no new app or sign-up, and staff scan tickets at the door from their own phones.',
+    period: 'Dec 2026',
+    kind: 'Telegram Mini App · solo build',
+    description: 'Gatherly, a Telegram Mini App by Orng Neup: events, QR tickets and door check-in inside Telegram. Built solo with Nuxt 4, NestJS and PostgreSQL.',
+    facts: [
+      { label: 'Role', value: 'Solo: product, UX and brand direction, full-stack engineering, DevOps' },
+      { label: 'Built', value: '22–27 Dec 2026, about 40 commits from first commit to release' },
+      { label: 'Status', value: 'Live in production, running real community events' },
+      { label: 'Market', value: 'Cambodia first' },
+    ],
+    links: [
+      { label: 'Open in Telegram', href: 'https://t.me/GatherlyEventsBot' },
+      { label: 'gatherly.orngneup.dev', href: 'https://gatherly.orngneup.dev' },
+    ],
+    problem: [
+      'Community events in Cambodia, and much of Southeast Asia, are organized in Telegram groups. Registration still means a Google Form, a spreadsheet and screenshots of “tickets”. Organizers can’t see who is really coming, and check-in at the door is a printed list.',
+      'Gatherly keeps the whole flow where people already are. You tap a link in a Telegram chat, Telegram vouches for who you are, and you have a ticket in two taps.',
+    ],
+    features: [
+      {
+        group: 'Guests',
+        items: [
+          'Browse upcoming events by category, search them and see who is hosting.',
+          'Join in one tap with a Telegram identity and get a QR ticket, also sent to the chat with the bot.',
+          'My Tickets for upcoming and past events, cancelling a registration, and the venue in Google Maps.',
+          'Levels and points: joining, being checked in and hosting events that guests attend all earn points.',
+        ],
+      },
+      {
+        group: 'Organizers',
+        items: [
+          'Events with a cover, category, date and time in the event’s timezone, a venue picked on a map, capacity, Public or Link-only, and drafts.',
+          'Registration opens and closes with one switch; events can be edited, cancelled and shared.',
+          'Shared links show rich previews (cover, title, date) in Telegram, Messenger and Facebook.',
+          'Team roles (Owner, Manager, Scanner), added through invite links.',
+          'Door check-in by scanning the QR with Telegram’s built-in scanner or searching the guest list, with live counts and undo.',
+        ],
+      },
+      {
+        group: 'Communities',
+        items: [
+          'Communities with a logo, cover, category and description, and their own share page.',
+          'An optional “Join our Telegram group” button the owner can switch on or off.',
+          'Events hosted by a community, so its admins can help run them.',
+        ],
+      },
+      {
+        group: 'Admin',
+        items: [
+          'A four-tab dashboard for overview, users, events and communities.',
+          'Hiding events or communities, warning owners in the app and by Telegram message, and an admin allowlist.',
+        ],
+      },
+    ],
+    highlights: [
+      {
+        title: 'Telegram-native auth, no passwords',
+        body: 'The Mini App sends Telegram’s signed launch data. The API checks its HMAC signature and freshness, then issues a short-lived JWT. The client’s unsigned user data is never trusted, and the bot token never reaches the browser.',
+      },
+      {
+        title: 'Tickets that can’t be forged or reused',
+        body: 'The QR holds a random 256-bit token and only its SHA-256 hash is stored. A partial unique index allows at most one active ticket per registration.',
+      },
+      {
+        title: 'No overbooking under load',
+        body: 'Capacity is enforced by a single conditional UPDATE … WHERE registered_count < capacity, in the same transaction as the registration.',
+      },
+      {
+        title: 'Race-safe check-in',
+        body: 'An atomic update counts a guest once even when two staff scan at the same moment, and an append-only log records every check-in and undo.',
+      },
+      {
+        title: 'Private by design',
+        body: 'Events and communities use random public IDs, so link-only events can’t be enumerated.',
+      },
+      {
+        title: 'One link, both worlds',
+        body: 'A shared link opens a server-rendered page, so the preview shows the cover. That page hands off to the Mini App in one step, trying the native tg:// link first and falling back to the web link only if Telegram didn’t open.',
+      },
+      {
+        title: 'Security pass before launch',
+        body: 'A self-directed penetration test covered auth, IDOR, upload validation and race conditions. Security headers and fixes for its findings shipped before launch.',
+      },
+      {
+        title: 'Lean production',
+        body: 'The whole stack runs in about 250 MB of RAM on a shared VPS behind a Cloudflare Tunnel with no open ports. A push to main is live in about three minutes, with migrations run automatically and one-click rollback.',
+      },
+    ],
+    stack: [
+      { layer: 'Front end', choice: 'Nuxt 4, Vue 3, TypeScript, Tailwind CSS 4, Telegram WebApp SDK' },
+      { layer: 'Rendering', choice: 'Server-rendered public event and community pages for link previews; the Mini App itself is a client-only SPA' },
+      { layer: 'Back end', choice: 'NestJS (ESM, TypeScript), REST API' },
+      { layer: 'Data', choice: 'PostgreSQL, Drizzle ORM, versioned SQL migrations' },
+      { layer: 'Shared code', choice: 'pnpm monorepo with Zod schemas and types shared by web and API' },
+      { layer: 'Storage', choice: 'S3-compatible object storage (Cloudflare R2) with direct browser uploads through signed URLs' },
+      { layer: 'Maps', choice: 'Google Maps JavaScript and Places APIs for the venue picker' },
+      { layer: 'Infra', choice: 'Docker Compose on a VPS behind a Cloudflare Tunnel, memory-capped containers' },
+      { layer: 'CI/CD', choice: 'GitHub Actions: build images, push to GHCR, deploy over SSH, migrate, health-check' },
+      { layer: 'Tests', choice: 'Vitest unit tests beside the code, plus API end-to-end tests' },
+    ],
+    shots: [
+      { src: '/image/projects/gatherly/event-detail.webp', alt: 'Gatherly event page for organizers: cover, date, organizer, copy link, share, check-in, a registration switch, edit and team buttons.', width: 852, height: 1846 },
+      { src: '/image/projects/gatherly/check-in.webp', alt: 'Gatherly check-in screen: the event summary, a QR scanner frame and a list of recent check-ins.', width: 852, height: 1846 },
+      { src: '/image/projects/gatherly/ticket-card.webp', alt: 'Gatherly ticket: a QR code marked valid, with the event, date, time and venue below.', width: 1024, height: 1536 },
+    ],
+    shotsCaption: 'Event management, door check-in and the guest ticket. Screens were designed as mockups first, then built to match; guest names are sample data.',
+    tags: ['Telegram Mini App', 'Nuxt 4', 'NestJS', 'PostgreSQL', 'Drizzle', 'Zod', 'Docker', 'GitHub Actions', 'Cloudflare'],
   },
 ]
