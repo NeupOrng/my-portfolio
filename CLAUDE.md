@@ -83,7 +83,7 @@ Every page calls `usePageSeo({ title, description })` (`composables/usePageSeo.t
 
 - **Never invent facts:** employers, titles, dates, years of experience, testimonials, ratings, client names, availability or email. If something is unknown, leave a clearly marked placeholder (`pending: true` in `experience`).
 - Don't name work done for employers (e.g. Atlas, mobile banking) unless Orng approves.
-- Projects come only from content Orng supplies (`projects` in `data/site.ts`, rendered by `pages/projects/[slug].vue`). Gatherly's private repo URL, server details and real users' names must never appear; its screens are design mockups with sample names.
+- Projects come only from content Orng supplies (`projects` in `data/site.ts`, rendered by `pages/projects/[slug].vue`). Gatherly's private repo URL, server details and real users' names must never appear. `public/image/projects/gatherly/phones.webp` is real app screens in a phone frame: the Cambodia Donghua Community and Donghua Gathering pages from production (real members replaced with sample profiles), check-in from a seeded local copy.
 - Refer to Orng by name or as "they"; pronouns haven't been stated.
 
 ## Conventions

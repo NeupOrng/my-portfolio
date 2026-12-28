@@ -1,119 +1,152 @@
 <template>
   <div>
-    <!-- Who and what, with the facts beside it -->
+    <!-- Hero: name, pitch, actions, and the app on three phones -->
     <section class="on-ink">
-      <div class="mx-auto grid max-w-site gap-12 px-5 pb-20 pt-14 md:px-10 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-28">
-        <div class="lg:col-span-7">
-          <NuxtLink to="/work" class="caps inline-flex items-center gap-2 text-muted no-underline hover:underline">
-            <ArrowIcon class="-rotate-90" /> All work
-          </NuxtLink>
-          <h1 class="display mt-8 text-[clamp(3.25rem,1.6rem+6.4vw,6rem)] md:mt-10">{{ project.name }}</h1>
+      <div class="mx-auto grid max-w-site items-center gap-12 px-5 pb-16 pt-12 md:px-10 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-20">
+        <div class="lg:col-span-6">
+          <nav aria-label="Breadcrumb" class="caps flex items-center gap-2 text-muted">
+            <ArrowIcon class="-rotate-90" />
+            <NuxtLink to="/work" class="no-underline hover:underline">Work</NuxtLink>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" class="text-[var(--on-ink)]">{{ project.name }}</span>
+          </nav>
+          <h1 class="display title mt-8 md:mt-10">
+            {{ project.name }}<span class="title-mark" aria-hidden="true" />
+          </h1>
           <p class="pitch mt-6">{{ project.pitch }}</p>
-          <p class="lede mt-6 text-muted">{{ project.summary }}</p>
-          <div class="mt-10 flex flex-wrap gap-3">
-            <a
-              v-for="(link, i) in project.links"
-              :key="link.href"
-              :href="link.href"
-              target="_blank"
-              rel="noopener"
-              class="btn"
-              :class="i === 0 ? 'btn-signal' : 'btn-line'"
-            >{{ link.label }} <ArrowIcon class="btn-arrow" /></a>
-          </div>
-        </div>
-
-        <dl class="facts lg:col-span-4 lg:col-start-9 lg:self-end">
-          <div v-for="fact in project.facts" :key="fact.label" class="fact">
-            <dt class="caps text-muted">{{ fact.label }}</dt>
-            <dd>{{ fact.value }}</dd>
-          </div>
-          <div class="fact">
-            <dt class="caps text-muted">Stack</dt>
-            <dd>
-              <ul class="mono flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-                <li v-for="tag in project.tags" :key="tag">{{ tag }}</li>
-              </ul>
-            </dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- The problem, then the product -->
-    <section class="on-paper">
-      <div class="mx-auto max-w-site px-5 py-24 md:px-10 md:py-32">
-        <div class="grid gap-8 lg:grid-cols-12">
-          <h2 class="heading text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] lg:col-span-5">The problem</h2>
-          <div class="space-y-6 lg:col-span-6 lg:col-start-7">
-            <p v-for="(para, i) in project.problem" :key="i" :class="i === 0 ? 'lede' : 'lede text-muted'">{{ para }}</p>
-          </div>
-        </div>
-
-        <figure class="mt-20">
-          <ul class="shots">
-            <li v-for="shot in project.shots" :key="shot.src">
-              <img :src="shot.src" :alt="shot.alt" :width="shot.width" :height="shot.height" loading="lazy" decoding="async">
-            </li>
+          <ul class="mono meta mt-8" aria-label="Project type">
+            <li v-for="item in project.meta" :key="item">{{ item }}</li>
           </ul>
-          <figcaption class="mt-4 max-w-[60ch] text-sm text-muted">{{ project.shotsCaption }}</figcaption>
+          <div class="mt-10 flex flex-wrap gap-3">
+            <a :href="project.links.primary.href" target="_blank" rel="noopener" class="btn btn-signal">
+              {{ project.links.primary.label }} <ArrowIcon class="btn-arrow" />
+            </a>
+            <a :href="project.links.secondary.href" target="_blank" rel="noopener" class="btn btn-line">
+              {{ project.links.secondary.label }} <ArrowIcon class="btn-arrow" />
+            </a>
+          </div>
+        </div>
+
+        <figure class="lg:col-span-6">
+          <img
+            :src="project.image.src"
+            :alt="project.image.alt"
+            :width="project.image.width"
+            :height="project.image.height"
+            class="phones"
+            fetchpriority="high"
+            decoding="async"
+          >
+          <figcaption class="mt-4 text-xs text-muted">{{ project.image.caption }}</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- What it does -->
-    <section class="on-paper border-t hairline">
-      <div class="mx-auto max-w-site px-5 py-24 md:px-10">
-        <h2 class="heading text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)]">What it does</h2>
-        <div class="mt-12 border-t border-[var(--on-paper)]">
-          <div v-for="group in project.features" :key="group.group" class="feature-row">
-            <h3 class="caps text-muted">{{ group.group }}</h3>
-            <ul class="space-y-3">
-              <li v-for="item in group.items" :key="item" class="point">{{ item }}</li>
-            </ul>
+    <div class="on-paper">
+      <div class="mx-auto max-w-site px-5 md:px-10">
+        <!-- The idea -->
+        <section class="split">
+          <h2 class="heading section-title">{{ project.idea.title }}</h2>
+          <div class="split-body space-y-5">
+            <p v-for="(para, i) in project.idea.body" :key="i" class="lede" :class="{ 'text-muted': i > 0 }">{{ para }}</p>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- The hard parts -->
-    <section class="on-ink">
-      <div class="mx-auto max-w-site px-5 py-24 md:px-10 md:py-32">
-        <div class="grid gap-8 lg:grid-cols-12">
-          <h2 class="heading text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] lg:col-span-6">The hard parts, done properly.</h2>
-          <p class="lede text-muted lg:col-span-5 lg:col-start-8 lg:self-end">
-            Tickets, capacity and check-in are where an event app breaks under a real crowd. These are the decisions that keep it honest.
-          </p>
-        </div>
-        <ul class="mt-16 grid border-t hairline md:grid-cols-2">
-          <li v-for="(item, i) in project.highlights" :key="item.title" class="highlight" :class="i % 2 === 1 ? 'is-right' : 'is-left'">
-            <h3 class="highlight-title">{{ item.title }}</h3>
-            <p class="mt-3 max-w-[52ch] text-muted">{{ item.body }}</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Stack -->
-    <section class="on-paper">
-      <div class="mx-auto max-w-site px-5 py-24 md:px-10">
-        <h2 class="heading text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)]">Stack</h2>
-        <dl class="mt-12 border-t border-[var(--on-paper)]">
-          <div v-for="row in project.stack" :key="row.layer" class="stack-row">
-            <dt class="caps text-muted">{{ row.layer }}</dt>
-            <dd>{{ row.choice }}</dd>
+        <!-- One event, three experiences -->
+        <section class="flow">
+          <div class="flow-copy">
+            <h2 class="heading section-title">{{ project.flow.title }}</h2>
+            <p class="mt-6 max-w-[40ch] text-muted">{{ project.flow.body }}</p>
           </div>
-        </dl>
+          <div class="flow-phones" aria-hidden="true">
+            <img :src="project.image.src" alt="" :width="project.image.width" :height="project.image.height" loading="lazy" decoding="async">
+          </div>
+        </section>
+
+        <!-- Organizers -->
+        <section class="split">
+          <div>
+            <h2 class="heading section-title">{{ project.organizers.title }}</h2>
+            <p class="mt-6 max-w-[40ch] text-muted">{{ project.organizers.body }}</p>
+          </div>
+          <ul class="split-body space-y-4">
+            <li v-for="item in project.organizers.items" :key="item" class="point">{{ item }}</li>
+          </ul>
+        </section>
+
+        <!-- Architecture and the decisions behind it -->
+        <section class="arch">
+          <div class="arch-head">
+            <div>
+              <h2 class="heading section-title">{{ project.architecture.title }}</h2>
+              <p class="mt-6 max-w-[40ch] text-muted">{{ project.architecture.body }}</p>
+            </div>
+            <figure class="diagram" aria-label="Request path: Telegram users, Nuxt 4 front end, NestJS API, then PostgreSQL, Drizzle ORM and Cloudflare R2">
+              <ol class="diagram-path">
+                <li v-for="(node, i) in project.architecture.path" :key="node.name" class="node" :class="{ 'node-api': i === project.architecture.path.length - 1 }">
+                  <img v-if="node.icon" :src="node.icon" alt="" width="48" height="48" class="chip" loading="lazy" decoding="async">
+                  <span class="node-name">{{ node.name }}</span>
+                  <span class="mono node-role">{{ node.role }}</span>
+                </li>
+              </ol>
+              <ul class="diagram-stores">
+                <li v-for="store in project.architecture.stores" :key="store.name" class="store">
+                  <img v-if="store.icon" :src="store.icon" alt="" width="32" height="32" class="chip chip-sm" loading="lazy" decoding="async">
+                  <span>{{ store.name }}</span>
+                </li>
+              </ul>
+            </figure>
+          </div>
+
+          <ul class="highlights">
+            <li v-for="item in project.highlights" :key="item.title" class="highlight">
+              <h3 class="highlight-title">{{ item.title }}</h3>
+              <p class="mt-2 text-muted">{{ item.body }}</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Stack (as text, when there is no stack image) -->
+        <section v-if="!project.stackImage" class="stack" aria-labelledby="stack-title">
+          <h2 id="stack-title" class="caps text-muted">Technology stack</h2>
+          <ul class="stack-row">
+            <li v-for="tech in project.stack" :key="tech">{{ tech }}</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- Stack as a logo grid -->
+    <section v-if="project.stackImage" class="on-ink" aria-labelledby="stack-heading">
+      <div class="stack-band mx-auto max-w-site px-5 py-20 md:px-10 md:py-28">
+        <div>
+          <h2 id="stack-heading" class="heading section-title">One stack, one owner.</h2>
+          <p class="mt-6 max-w-[40ch] text-muted">Every layer was chosen, wired together and deployed by one engineer, from the Telegram sign-in to the CI pipeline.</p>
+        </div>
+        <img
+          :src="project.stackImage.src"
+          :alt="project.stackImage.alt"
+          :width="project.stackImage.width"
+          :height="project.stackImage.height"
+          class="stack-image"
+          loading="lazy"
+          decoding="async"
+        >
       </div>
     </section>
 
     <!-- Close -->
-    <section class="on-ink">
-      <div class="mx-auto max-w-site px-5 py-28 md:px-10 md:py-36">
-        <h2 class="display text-[clamp(2.75rem,1.4rem+5vw,5.5rem)]">Have something<br>to build?</h2>
-        <div class="mt-12 flex flex-wrap gap-3">
-          <NuxtLink to="/contact" class="btn btn-signal">Start a conversation <ArrowIcon class="btn-arrow" /></NuxtLink>
-          <NuxtLink to="/work" class="btn btn-line">See all work</NuxtLink>
+    <section class="on-ink" :class="{ 'border-t hairline': project.stackImage }">
+      <div class="mx-auto max-w-site px-5 py-20 md:px-10 md:py-28">
+        <h2 class="heading close-title">{{ project.closing.title }}</h2>
+        <p class="lede mt-6 max-w-[38em] text-muted">{{ project.closing.body }}</p>
+        <div class="close-actions mt-10">
+          <a :href="project.links.primary.href" target="_blank" rel="noopener" class="btn btn-signal">
+            Explore {{ project.name }} <ArrowIcon class="btn-arrow" />
+          </a>
+          <NuxtLink to="/work" class="caps inline-flex items-center gap-2 no-underline hover:underline">
+            Back to all projects <ArrowIcon />
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -130,88 +163,282 @@ const project = found
 
 usePageSeo({
   title: `${project.name}: ${project.kind.split(' · ')[0]}`,
-  // The screens are tall WebP mockups, which share cards crop badly, so the
-  // page keeps the site share image until a 1200×630 card exists.
+  // The phones image is a transparent WebP, which share cards render badly, so
+  // the page keeps the site share image until a 1200×630 card exists.
   description: project.description,
 })
 </script>
 
 <style scoped>
+/* Hero */
+.title {
+  font-size: clamp(3.5rem, 1.6rem + 7vw, 6.5rem);
+}
+.title-mark {
+  display: inline-block;
+  width: 0.14em;
+  height: 0.14em;
+  margin-left: 0.08em;
+  vertical-align: 0.62em;
+  background: var(--signal);
+}
 .pitch {
   max-width: 24em;
-  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
   font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--on-ink-muted);
 }
-.facts { border-top: 1px solid var(--line-ink); }
-.fact {
-  display: grid;
-  gap: 0.375rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--line-ink);
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
-.fact dd { margin: 0; }
-
-.shots {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  align-items: start;
+.meta li + li::before {
+  content: "/";
+  margin: 0 0.9rem;
+  color: var(--on-ink-muted);
 }
-@media (min-width: 768px) { .shots { gap: 2.5rem; } }
-@media (max-width: 559px) {
-  .shots { grid-template-columns: repeat(3, 70%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
-  .shots li { scroll-snap-align: start; }
-}
-.shots img {
+.phones {
   display: block;
   width: 100%;
+  max-width: 640px;
   height: auto;
-  border: 1px solid var(--line-paper);
-  background: var(--paper-sunk);
+  margin-inline: auto;
 }
 
-.feature-row,
-.stack-row {
-  display: grid;
-  gap: 0.75rem 2.5rem;
-  padding: 1.75rem 0;
+/* Shared section rhythm on paper */
+.section-title {
+  font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  line-height: 1.05;
+}
+.split,
+.flow,
+.arch {
   border-bottom: 1px solid var(--line-paper);
 }
-@media (min-width: 900px) {
-  .feature-row,
-  .stack-row { grid-template-columns: 12rem 1fr; }
+.split {
+  display: grid;
+  gap: 2rem 4rem;
+  padding: 4.5rem 0;
 }
-.feature-row ul { max-width: 60ch; }
-.stack-row { padding: 1.25rem 0; }
-.stack-row dd { margin: 0; max-width: 60ch; }
+@media (min-width: 1024px) {
+  .split { grid-template-columns: 1fr 1fr; padding: 6rem 0; }
+  .split-body { padding-left: 4rem; border-left: 1px solid var(--line-paper); align-self: center; }
+}
 .point {
   position: relative;
-  padding-left: 1.1rem;
+  padding-left: 1.5rem;
+  font-size: 1.0625rem;
 }
 .point::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.62em;
-  width: 5px;
-  height: 5px;
-  border: 1px solid var(--on-paper);
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  background: var(--on-paper);
 }
 
-.highlight {
-  padding: 2rem 0;
-  border-bottom: 1px solid var(--line-ink);
+/* Flow: copy left, phones cropped by the section rule */
+.flow {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 4.5rem;
+  overflow: hidden;
 }
-@media (min-width: 768px) {
-  .highlight.is-left { padding-right: 2.5rem; }
-  .highlight.is-right { padding-left: 2.5rem; border-left: 1px solid var(--line-ink); }
+@media (min-width: 1024px) {
+  .flow { grid-template-columns: 5fr 7fr; align-items: start; padding-top: 6rem; }
+  .flow-copy { padding-bottom: 6rem; }
+}
+.flow-phones {
+  height: clamp(18rem, 12rem + 22vw, 30rem);
+  overflow: hidden;
+}
+.flow-phones img {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Architecture */
+.arch { padding: 4.5rem 0; }
+@media (min-width: 1024px) { .arch { padding: 6rem 0; } }
+.arch-head {
+  display: grid;
+  gap: 3rem;
+}
+@media (min-width: 1024px) {
+  .arch-head { grid-template-columns: 5fr 7fr; align-items: center; }
+}
+.diagram {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+@media (min-width: 640px) {
+  .diagram { grid-template-columns: auto 1fr; }
+}
+.diagram-path {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+.node {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  min-width: 7.5rem;
+  padding: 1.1rem 1.1rem 1rem;
+  border: 1px solid var(--on-paper);
+  text-align: center;
+}
+.node + .node::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 2.25rem;
+  height: 1px;
+  background: var(--on-paper);
+}
+.node + .node::after {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: calc(50% - 3px);
+  border: 3.5px solid transparent;
+  border-left: 5px solid var(--on-paper);
+  border-right: 0;
+}
+.node-api {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+.node-name { font-weight: 500; margin-top: 0.5rem; }
+.chip {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+.chip-sm { width: 32px; height: 32px; }
+.node-role { font-size: 0.6875rem; opacity: 0.7; }
+.diagram-stores {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 2.25rem;
+}
+.diagram-stores::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  width: 1px;
+  background: var(--on-paper);
+}
+.store {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  border: 1px solid var(--line-paper);
+  background: var(--paper-sunk);
+}
+.store::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 2.25rem;
+  height: 1px;
+  background: var(--on-paper);
+}
+@media (max-width: 639px) {
+  .diagram-path { gap: 1.25rem; }
+  .node { min-width: 0; flex: 1; padding: 0.85rem 0.5rem; }
+  .node + .node::before { width: 1.25rem; }
+  .diagram-stores { padding-left: 0; grid-template-columns: repeat(3, 1fr); }
+  .diagram-stores::before,
+  .store::before { display: none; }
+  .store { flex-direction: column; gap: 0.4rem; padding: 0.6rem 0.25rem; font-size: 0.8125rem; text-align: center; }
+  .chip { width: 40px; height: 40px; }
+  .chip-sm { width: 28px; height: 28px; }
+}
+
+.highlights {
+  display: grid;
+  gap: 0 3rem;
+  margin-top: 4rem;
+  border-top: 1px solid var(--on-paper);
+}
+@media (min-width: 768px) { .highlights { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .highlights { grid-template-columns: repeat(3, 1fr); } }
+.highlight {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line-paper);
 }
 .highlight-title {
-  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Stack row */
+.stack { padding: 3rem 0 5rem; }
+.stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line-paper);
+  border-bottom: 1px solid var(--line-paper);
+}
+.stack-row li {
+  flex: 1 0 auto;
+  padding: 1rem 1.25rem;
+  font-size: 1.0625rem;
+  text-align: center;
+}
+.stack-row li + li { border-left: 1px solid var(--line-paper); }
+
+/* Stack image band */
+.stack-band {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .stack-band { grid-template-columns: 5fr 7fr; }
+}
+.stack-image {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Close */
+.close-title {
+  max-width: 18em;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  line-height: 1.04;
+}
+.close-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
 }
 </style>

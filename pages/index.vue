@@ -78,11 +78,15 @@
           </ul>
           <NuxtLink :to="`/projects/${featured.slug}`" class="caps mt-8 inline-flex items-center gap-2 no-underline hover:underline">Read the case study <ArrowIcon /></NuxtLink>
         </div>
-        <ul class="featured-shots lg:col-span-5 lg:col-start-8">
-          <li v-for="shot in featured.shots.slice(0, 2)" :key="shot.src">
-            <img :src="shot.src" :alt="shot.alt" :width="shot.width" :height="shot.height" loading="lazy" decoding="async">
-          </li>
-        </ul>
+        <img
+          :src="featured.image.src"
+          :alt="featured.image.alt"
+          :width="featured.image.width"
+          :height="featured.image.height"
+          class="featured-phones lg:col-span-6 lg:col-start-7"
+          loading="lazy"
+          decoding="async"
+        >
       </div>
     </section>
 
@@ -178,18 +182,12 @@ const latest = computed(() => blogs.value.slice(0, 3))
   font-size: 0.8125rem;
   font-weight: 500;
 }
-.featured-shots {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  align-items: start;
-}
-.featured-shots img {
+.featured-phones {
   display: block;
   width: 100%;
+  max-width: 560px;
   height: auto;
-  border: 1px solid var(--line-paper);
-  background: var(--paper-sunk);
+  margin-inline: auto;
 }
 .stack-item {
   font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);
