@@ -6,7 +6,7 @@
         <li v-for="post in related" :key="post.id">
           <NuxtLink :to="`/blog/${post.id}`" class="related-row group">
             <span class="related-thumb">
-              <img
+              <img v-ghost
                 v-if="post.cover"
                 :src="post.cover"
                 alt=""

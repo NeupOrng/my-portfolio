@@ -32,7 +32,7 @@
 
       <figure v-if="currentBlog.cover" class="article-hero mx-auto max-w-site px-5 md:px-10">
         <div class="hud">
-          <img
+          <img v-ghost
             :src="currentBlog.cover"
             :alt="coverAlt"
             :class="{ 'is-cropped': currentBlog.coverPosition }"

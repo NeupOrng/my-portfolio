@@ -248,6 +248,17 @@ export type Project = {
   stackImage?: { src: string; alt: string; width: number; height: number }
   /** Closing call at the foot of the case study. */
   closing: { title: string; body: string }
+  /** The project's card on the Work page. */
+  card: {
+    /** Wide banner, shown above the card on phones and tablets. */
+    banner: { src: string; alt: string; width: number; height: number }
+    /** 6:5 artwork for the card's left panel on desktop. Keep its subject in the middle 75%: narrow desktops crop the sides. */
+    panel: { src: string; alt: string; width: number; height: number }
+    subtitle: string
+    body: string
+    tags: string[]
+    features: { icon: 'calendar' | 'qr' | 'people' | 'telegram'; label: string }[]
+  }
   tags: string[]
 }
 
@@ -345,6 +356,29 @@ export const projects: Project[] = [
     closing: {
       title: 'Good events bring people together.',
       body: 'Gatherly makes it easier to discover events, connect with communities, and create memorable experiences.',
+    },
+    card: {
+      banner: {
+        src: '/image/projects/gatherly/banner.webp',
+        alt: 'Gatherly: connect, innovate, grow. Your community hub for events, communities and meaningful connections in Cambodia.',
+        width: 2000,
+        height: 750,
+      },
+      panel: {
+        src: '/image/projects/gatherly/panel.webp',
+        alt: 'Gatherly: connect, innovate, grow. Your community hub for events, communities and meaningful connections in Cambodia. An illustration of friends looking out at Angkor Wat.',
+        width: 1374,
+        height: 1145,
+      },
+      subtitle: 'Event management platform',
+      body: 'An event platform for Cambodia, built with Nuxt 4 and NestJS. Discover events, register and check in, all through Telegram.',
+      tags: ['Nuxt 4', 'NestJS', 'PostgreSQL', 'Telegram'],
+      features: [
+        { icon: 'calendar', label: 'Discover and register for events' },
+        { icon: 'qr', label: 'QR check-in at the door' },
+        { icon: 'people', label: 'Community events and groups' },
+        { icon: 'telegram', label: 'Built for Telegram' },
+      ],
     },
     tags: ['Telegram Mini App', 'Nuxt 4', 'NestJS', 'PostgreSQL', 'Drizzle', 'Zod', 'Docker', 'GitHub Actions', 'Cloudflare'],
   },

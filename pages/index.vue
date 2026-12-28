@@ -78,7 +78,7 @@
           </ul>
           <NuxtLink :to="`/projects/${featured.slug}`" class="caps mt-8 inline-flex items-center gap-2 no-underline hover:underline">Read the case study <ArrowIcon /></NuxtLink>
         </div>
-        <img
+        <img v-ghost
           :src="featured.image.src"
           :alt="featured.image.alt"
           :width="featured.image.width"

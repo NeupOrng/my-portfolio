@@ -28,7 +28,7 @@
         </div>
 
         <figure class="lg:col-span-6">
-          <img
+          <img v-ghost
             :src="project.image.src"
             :alt="project.image.alt"
             :width="project.image.width"
@@ -59,7 +59,7 @@
             <p class="mt-6 max-w-[40ch] text-muted">{{ project.flow.body }}</p>
           </div>
           <div class="flow-phones" aria-hidden="true">
-            <img :src="project.image.src" alt="" :width="project.image.width" :height="project.image.height" loading="lazy" decoding="async">
+            <img v-ghost :src="project.image.src" alt="" :width="project.image.width" :height="project.image.height" loading="lazy" decoding="async">
           </div>
         </section>
 
@@ -84,14 +84,14 @@
             <figure class="diagram" aria-label="Request path: Telegram users, Nuxt 4 front end, NestJS API, then PostgreSQL, Drizzle ORM and Cloudflare R2">
               <ol class="diagram-path">
                 <li v-for="(node, i) in project.architecture.path" :key="node.name" class="node" :class="{ 'node-api': i === project.architecture.path.length - 1 }">
-                  <img v-if="node.icon" :src="node.icon" alt="" width="48" height="48" class="chip" loading="lazy" decoding="async">
+                  <img v-ghost v-if="node.icon" :src="node.icon" alt="" width="48" height="48" class="chip" loading="lazy" decoding="async">
                   <span class="node-name">{{ node.name }}</span>
                   <span class="mono node-role">{{ node.role }}</span>
                 </li>
               </ol>
               <ul class="diagram-stores">
                 <li v-for="store in project.architecture.stores" :key="store.name" class="store">
-                  <img v-if="store.icon" :src="store.icon" alt="" width="32" height="32" class="chip chip-sm" loading="lazy" decoding="async">
+                  <img v-ghost v-if="store.icon" :src="store.icon" alt="" width="32" height="32" class="chip chip-sm" loading="lazy" decoding="async">
                   <span>{{ store.name }}</span>
                 </li>
               </ul>
@@ -123,7 +123,7 @@
           <h2 id="stack-heading" class="heading section-title">One stack, one owner.</h2>
           <p class="mt-6 max-w-[40ch] text-muted">Every layer was chosen, wired together and deployed by one engineer, from the Telegram sign-in to the CI pipeline.</p>
         </div>
-        <img
+        <img v-ghost
           :src="project.stackImage.src"
           :alt="project.stackImage.alt"
           :width="project.stackImage.width"

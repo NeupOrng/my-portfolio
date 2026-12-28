@@ -227,7 +227,34 @@ a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 .page-enter-from { opacity: 0; transform: translateY(12px); }
 .page-leave-to { opacity: 0; }
 
+/* ---------- Image loading placeholder (v-ghost, plugins/ghost.ts) ---------- */
+/* A neutral grey wash, so it reads on ink and on paper alike. The text colour
+   is cleared so a browser that paints alt text during loading doesn't. */
+img[data-ghost] {
+  color: transparent;
+  background-color: rgba(128, 128, 120, 0.14);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(160, 160, 150, 0.16) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: ghost-shimmer 1.4s linear infinite;
+}
+img[data-ghost-in] { animation: ghost-in 320ms var(--ease-out); }
+@keyframes ghost-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -20% 0; }
+}
+@keyframes ghost-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  img[data-ghost], img[data-ghost-in] { animation: none; }
   .boot { display: none; }
   .page-enter-active,
   .page-leave-active { transition: none; }
