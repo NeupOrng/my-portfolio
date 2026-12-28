@@ -163,9 +163,11 @@ const project = found
 
 usePageSeo({
   title: `${project.name}: ${project.kind.split(' · ')[0]}`,
-  // The phones image is a transparent WebP, which share cards render badly, so
-  // the page keeps the site share image until a 1200×630 card exists.
   description: project.description,
+  image: project.share.src,
+  imageAlt: project.share.alt,
+  imageWidth: project.share.width,
+  imageHeight: project.share.height,
 })
 </script>
 

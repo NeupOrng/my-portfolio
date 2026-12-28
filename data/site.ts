@@ -248,6 +248,8 @@ export type Project = {
   stackImage?: { src: string; alt: string; width: number; height: number }
   /** Closing call at the foot of the case study. */
   closing: { title: string; body: string }
+  /** 1200×630 card for link previews and the sitemap. */
+  share: { src: string; alt: string; width: number; height: number }
   /** The project's card on the Work page. */
   card: {
     /** Wide banner, shown above the card on phones and tablets. */
@@ -356,6 +358,12 @@ export const projects: Project[] = [
     closing: {
       title: 'Good events bring people together.',
       body: 'Gatherly makes it easier to discover events, connect with communities, and create memorable experiences.',
+    },
+    share: {
+      src: '/image/projects/gatherly/share.jpg',
+      alt: 'Gatherly, a Telegram Mini App for community events in Cambodia: three phones showing door check-in, an event page and a community page.',
+      width: 1200,
+      height: 630,
     },
     card: {
       banner: {

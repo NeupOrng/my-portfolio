@@ -26,7 +26,7 @@ export default defineEventHandler((event) => {
     })),
     ...projects.map((p) => ({
       loc: `${origin}/projects/${p.slug}`,
-      images: [origin + p.image.src],
+      images: [origin + p.share.src, origin + p.image.src],
     })),
     ...posts.map((b) => ({
       loc: `${origin}/blog/${b.id}`,
