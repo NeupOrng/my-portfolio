@@ -80,6 +80,8 @@
         </div>
         <img v-ghost
           :src="featured.image.src"
+          :srcset="featured.image.srcset?.map((s) => `${s.src} ${s.width}w`).join(', ')"
+          sizes="(min-width: 1024px) 560px, 92vw"
           :alt="featured.image.alt"
           :width="featured.image.width"
           :height="featured.image.height"

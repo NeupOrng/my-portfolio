@@ -22,6 +22,7 @@ useHead({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Person',
+        '@id': origin ? `${origin}/#person` : undefined,
         name: profile.name,
         url: origin ? origin + '/' : undefined,
         jobTitle: 'Lead Software Developer',

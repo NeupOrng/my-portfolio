@@ -231,7 +231,17 @@ export type Project = {
   /** Search and share description, about 150 characters. */
   description: string
   links: { primary: { label: string; href: string }; secondary: { label: string; href: string } }
-  image: { src: string; alt: string; width: number; height: number; caption: string }
+  image: {
+    src: string
+    alt: string
+    width: number
+    height: number
+    caption: string
+    /** Smaller copies for phones; the browser picks one by width. */
+    srcset?: { src: string; width: number }[]
+  }
+  /** Search title (used as is, no site suffix) and meta description. */
+  seo: { title: string; description: string }
   idea: { title: string; body: string[] }
   flow: { title: string; body: string }
   organizers: { title: string; body: string; items: string[] }
@@ -274,13 +284,21 @@ export const projects: Project[] = [
     period: 'Dec 2026',
     kind: 'Telegram Mini App · solo build',
     meta: ['Telegram Mini App', 'Cambodia', 'Full-stack product'],
+    seo: {
+      title: 'Gatherly – Community Event Management Platform in Cambodia',
+      description: 'Discover and manage community events in Cambodia with Gatherly. Register through Telegram, get QR tickets, and check in effortlessly.',
+    },
     description: 'Gatherly, a Telegram Mini App by Orng Neup: events, QR tickets and door check-in inside Telegram. Built solo with Nuxt 4, NestJS and PostgreSQL.',
     links: {
       primary: { label: 'Live demo', href: 'https://t.me/GatherlyEventsBot' },
       secondary: { label: 'Website', href: 'https://gatherly.orngneup.dev' },
     },
     image: {
-      src: '/image/projects/gatherly/phones.webp',
+      src: '/image/projects/gatherly/gatherly-telegram-mini-app-screens.webp',
+      srcset: [
+        { src: '/image/projects/gatherly/gatherly-telegram-mini-app-screens-640.webp', width: 640 },
+        { src: '/image/projects/gatherly/gatherly-telegram-mini-app-screens.webp', width: 1178 },
+      ],
       alt: 'Three phones running Gatherly: the door check-in screen with the guest list, the Donghua Gathering event page, and the Cambodia Donghua Community page.',
       width: 1178,
       height: 1084,
@@ -350,7 +368,7 @@ export const projects: Project[] = [
     ],
     stack: ['Nuxt 4', 'NestJS', 'PostgreSQL', 'Drizzle', 'Zod', 'Cloudflare R2', 'Docker', 'GitHub Actions'],
     stackImage: {
-      src: '/image/projects/gatherly/stack.webp',
+      src: '/image/projects/gatherly/gatherly-tech-stack.webp',
       alt: 'Technology stack: Nuxt 4 (front end), NestJS (back end), PostgreSQL (database), Drizzle (ORM), Cloudflare R2 (storage), Docker (DevOps), GitHub Actions (CI/CD), Zod (validation) and Telegram (API).',
       width: 517,
       height: 531,
@@ -360,8 +378,8 @@ export const projects: Project[] = [
       body: 'Gatherly makes it easier to discover events, connect with communities, and create memorable experiences.',
     },
     share: {
-      src: '/image/projects/gatherly/share.jpg',
-      alt: 'Gatherly, a Telegram Mini App for community events in Cambodia: three phones showing door check-in, an event page and a community page.',
+      src: '/image/projects/gatherly/gatherly-social-preview.jpg',
+      alt: 'Gatherly logo with the line "Community events in Cambodia, all inside Telegram", beside three phones showing door check-in, an event page and a community page.',
       width: 1200,
       height: 630,
     },

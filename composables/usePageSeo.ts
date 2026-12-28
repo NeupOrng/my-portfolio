@@ -3,6 +3,8 @@ import { seo } from '~/data/site'
 type PageSeo = {
   /** Page title without the site suffix. Empty for the home page. */
   title?: MaybeRefOrGetter<string>
+  /** Use `title` as the whole title, without the " · Orng Neup" suffix. */
+  fullTitle?: boolean
   description: MaybeRefOrGetter<string>
   /** Share image path or URL; defaults to the site share image. */
   image?: MaybeRefOrGetter<string | undefined>
@@ -39,7 +41,10 @@ export function usePageSeo(page: PageSeo) {
   // Canonical drops the query string (e.g. ?noboot) and any trailing slash.
   const url = computed(() => origin + (route.path === '/' ? '/' : route.path.replace(/\/$/, '')))
   const title = computed(() => toValue(page.title) || '')
-  const fullTitle = computed(() => (title.value ? `${title.value} · ${seo.siteName}` : seo.defaultTitle))
+  const fullTitle = computed(() => {
+    if (page.fullTitle && title.value) return title.value
+    return title.value ? `${title.value} · ${seo.siteName}` : seo.defaultTitle
+  })
   const shareTitle = computed(() => toValue(page.shareTitle) || fullTitle.value)
   const image = computed(() => {
     const src = toValue(page.image) || seo.shareImage
@@ -48,6 +53,8 @@ export function usePageSeo(page: PageSeo) {
 
   useHead({
     title: title,
+    // A page-level template replaces the suffix template set in app.vue.
+    ...(page.fullTitle ? { titleTemplate: '%s' } : {}),
     link: origin ? [{ rel: 'canonical', href: url }] : [],
   })
 

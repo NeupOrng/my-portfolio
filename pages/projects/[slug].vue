@@ -28,14 +28,16 @@
         </div>
 
         <figure class="lg:col-span-6">
-          <img v-ghost
+          <!-- The LCP image: no lazy loading and no fade-in placeholder. -->
+          <img
             :src="project.image.src"
+            :srcset="srcset"
+            sizes="(min-width: 1024px) 560px, 92vw"
             :alt="project.image.alt"
             :width="project.image.width"
             :height="project.image.height"
             class="phones"
             fetchpriority="high"
-            decoding="async"
           >
           <figcaption class="mt-4 text-xs text-muted">{{ project.image.caption }}</figcaption>
         </figure>
@@ -59,7 +61,7 @@
             <p class="mt-6 max-w-[40ch] text-muted">{{ project.flow.body }}</p>
           </div>
           <div class="flow-phones" aria-hidden="true">
-            <img v-ghost :src="project.image.src" alt="" :width="project.image.width" :height="project.image.height" loading="lazy" decoding="async">
+            <img v-ghost :src="project.image.src" :srcset="srcset" sizes="(min-width: 1024px) 50vw, 92vw" alt="" :width="project.image.width" :height="project.image.height" loading="lazy" decoding="async">
           </div>
         </section>
 
@@ -121,7 +123,7 @@
       <div class="stack-band mx-auto max-w-site px-5 py-20 md:px-10 md:py-28">
         <div>
           <h2 id="stack-heading" class="heading section-title">One stack, one owner.</h2>
-          <p class="mt-6 max-w-[40ch] text-muted">Every layer was chosen, wired together and deployed by one engineer, from the Telegram sign-in to the CI pipeline.</p>
+          <p class="mt-6 max-w-[40ch] text-muted">Every layer was chosen, wired together and deployed by <NuxtLink to="/about" class="underline hover:text-[var(--on-ink)]">one engineer</NuxtLink>, from the Telegram sign-in to the CI pipeline.</p>
         </div>
         <img v-ghost
           :src="project.stackImage.src"
@@ -161,14 +163,77 @@ const found = projects.find((p) => p.slug === route.params.slug)
 if (!found) throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
 const project = found
 
+const srcset = project.image.srcset?.map((s) => `${s.src} ${s.width}w`).join(', ')
+
 usePageSeo({
-  title: `${project.name}: ${project.kind.split(' · ')[0]}`,
-  description: project.description,
+  title: project.seo.title,
+  fullTitle: true,
+  description: project.seo.description,
   image: project.share.src,
   imageAlt: project.share.alt,
   imageWidth: project.share.width,
   imageHeight: project.share.height,
 })
+
+// Structured data: this case study, its breadcrumb trail and the product it
+// describes, linked to the site-wide Person (app.vue) by @id.
+const origin = useSiteOrigin()
+if (origin) {
+  const pageUrl = `${origin}/projects/${project.slug}`
+  const person = { '@id': `${origin}/#person` }
+  useHead({
+    script: [{
+      type: 'application/ld+json',
+      key: 'ld-project',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            '@id': `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: project.seo.title,
+            description: project.seo.description,
+            inLanguage: 'en',
+            breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+            about: { '@id': `${pageUrl}#software` },
+            author: person,
+            primaryImageOfPage: {
+              '@type': 'ImageObject',
+              url: origin + project.share.src,
+              width: project.share.width,
+              height: project.share.height,
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${pageUrl}#breadcrumb`,
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'Work', item: `${origin}/work` },
+              { '@type': 'ListItem', position: 3, name: project.name, item: pageUrl },
+            ],
+          },
+          {
+            '@type': 'SoftwareApplication',
+            '@id': `${pageUrl}#software`,
+            name: project.name,
+            description: project.pitch,
+            applicationCategory: 'BusinessApplication',
+            applicationSubCategory: 'Event management',
+            operatingSystem: 'Telegram, Web',
+            url: project.links.secondary.href,
+            sameAs: [project.links.primary.href],
+            image: origin + project.share.src,
+            screenshot: origin + project.image.src,
+            author: person,
+            creator: person,
+          },
+        ],
+      }),
+    }],
+  })
+}
 </script>
 
 <style scoped>
